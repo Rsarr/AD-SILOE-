@@ -1,0 +1,7 @@
+<svg width="80" height="32" viewBox="0 0 80 32" xmlns="http://www.w3.org/2000/svg">
+  <rect width="80" height="32" rx="6" fill="#003366"/>
+  <circle cx="16" cy="16" r="8" fill="white"/>
+  <circle cx="16" cy="16" r="4" fill="#003366"/>
+  <text x="40" y="16" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="8" font-weight="bold">SGBS</text>
+  <text x="40" y="23" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="6" font-weight="bold">SÉNÉGAL</text>
+</svg>
