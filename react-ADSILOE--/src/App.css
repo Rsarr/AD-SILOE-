@@ -1,5 +1,628 @@
 @import "tailwindcss";
 
+:root {
+  --ink: #17211f;
+  --deep: #183d3a;
+  --paper: #f5f1e9;
+  --warm: #f4bb4e;
+  --coral: #d96d52;
+}
+
+body { background: var(--paper); color: var(--ink); }
+.site-shell { overflow: hidden; background: var(--paper); }
+.site-nav { background: rgba(24, 61, 58, 0.96); box-shadow: 0 8px 30px rgba(24, 61, 58, .16); backdrop-filter: blur(14px); }
+.nav-inner { min-height: 78px; }
+.nav-link { color: rgba(255, 255, 255, .74); }
+.nav-link:hover { color: #fff; background: rgba(255, 255, 255, .1); }
+.nav-toggle:hover { background: rgba(255, 255, 255, .12); }
+
+.hero-section { position: relative; isolation: isolate; background: var(--deep); color: #fff; }
+.hero-section::before, .hero-section::after { position: absolute; content: ''; z-index: -1; border: 1px solid rgba(244, 187, 78, .3); border-radius: 50%; }
+.hero-section::before { width: 520px; height: 520px; right: -170px; top: -180px; }
+.hero-section::after { width: 300px; height: 300px; right: 80px; bottom: -230px; border-color: rgba(217, 109, 82, .34); }
+.hero-inner { min-height: min(690px, calc(100vh - 78px)); display: grid; grid-template-columns: minmax(0, 1fr) 280px; align-items: center; gap: 8rem; padding: 7rem 1.5rem 6rem; }
+.hero-copy { max-width: 760px; animation: rise-in 700ms ease both; }
+.eyebrow { margin: 0 0 1.25rem; color: var(--warm); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.hero-copy h1 { max-width: 780px; margin: 0; font-family: Georgia, serif; font-size: clamp(3.4rem, 7vw, 6.7rem); line-height: .98; letter-spacing: -.045em; }
+.hero-copy h1 em { color: var(--warm); font-weight: 600; }
+.hero-lead { max-width: 560px; margin: 2rem 0 1.1rem; color: rgba(255, 255, 255, .9); font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.5; }
+.hero-description { max-width: 610px; margin: 0; color: rgba(255, 255, 255, .64); line-height: 1.7; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.3rem; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 48px; padding: .75rem 1.25rem; border-radius: 999px; font-size: .9rem; font-weight: 700; transition: transform 180ms ease, background 180ms ease; }
+.button:hover { transform: translateY(-2px); }
+.button-primary { background: var(--warm); color: var(--ink); }
+.button-primary:hover { background: #ffd06d; color: var(--ink); }
+.button-quiet { border: 1px solid rgba(255, 255, 255, .34); color: #fff; }
+.button-quiet:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+.hero-note { position: relative; padding: 2rem; border: 1px solid rgba(255, 255, 255, .2); border-radius: 2px; background: rgba(255, 255, 255, .07); box-shadow: 16px 18px 0 rgba(244, 187, 78, .9); animation: rise-in 700ms 180ms ease both; }
+.hero-note .eyebrow { margin-bottom: .7rem; }
+.hero-note strong, .hero-note > span { display: block; }
+.hero-note strong { font-family: Georgia, serif; font-size: 1.65rem; line-height: 1.12; }
+.hero-note > span { margin-top: .8rem; color: var(--warm); font-weight: 700; }
+.hero-note-line { height: 1px; margin: 1.5rem 0; background: rgba(255, 255, 255, .22); }
+.hero-note small { display: block; color: rgba(255, 255, 255, .65); line-height: 1.6; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+section:not(.hero-section) h2 { font-family: Georgia, serif; letter-spacing: -.025em; }
+section:not(.hero-section) > div > div > div { transition: transform 220ms ease, box-shadow 220ms ease; }
+section:not(.hero-section) > div > div > div:hover { transform: translateY(-4px); }
+
+.sermons-section {
+  background: #f5f1e9;
+}
+
+.sermons-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.sermons-heading .eyebrow {
+  color: var(--coral);
+}
+
+.sermons-heading h2 {
+  margin: 0;
+  color: var(--deep);
+}
+
+.sermons-heading > p {
+  max-width: 430px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.sermon-feature {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 2rem;
+  padding: 2.5rem;
+  border-radius: 2px;
+  background: var(--deep);
+  color: #fff;
+  box-shadow: 14px 14px 0 var(--warm);
+}
+
+.sermon-feature-number,
+.sermon-card-index {
+  color: var(--warm);
+  font-family: Georgia, serif;
+  font-size: 2.3rem;
+  line-height: 1;
+}
+
+.sermon-label {
+  margin: 0 0 .7rem;
+  color: var(--coral);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.sermon-feature h3 {
+  max-width: 680px;
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  line-height: 1.05;
+}
+
+.sermon-feature > div:last-child > p:not(.sermon-label) {
+  max-width: 720px;
+  margin: 1.25rem 0;
+  color: rgba(255, 255, 255, .7);
+  line-height: 1.7;
+}
+
+.sermon-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem 1.5rem;
+  color: var(--warm);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.sermon-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.sermon-card {
+  min-height: 250px;
+  padding: 1.5rem;
+  border: 1px solid rgba(23, 33, 31, .12);
+  background: rgba(255, 255, 255, .56);
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.sermon-card:hover {
+  border-color: var(--deep);
+  background: #fff;
+  transform: translateY(-4px);
+}
+
+.sermon-card-index {
+  display: block;
+  margin-bottom: 2.5rem;
+  font-size: 1.6rem;
+}
+
+.sermon-card h3 {
+  margin: 0 0 .7rem;
+  color: var(--deep);
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.sermon-card p:not(.sermon-label) {
+  margin: 0 0 1.3rem;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.6;
+}
+
+.sermon-card strong {
+  color: var(--deep);
+  font-size: .78rem;
+}
+
+.doctrine-block {
+  display: grid;
+  grid-template-columns: minmax(210px, .7fr) minmax(0, 1.7fr);
+  gap: 3rem;
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(23, 33, 31, .14);
+}
+
+.doctrine-heading h3 {
+  margin: 0 0 1rem;
+  color: var(--deep);
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  line-height: 1.05;
+}
+
+.doctrine-heading > p:last-child {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.doctrine-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid rgba(23, 33, 31, .12);
+  background: rgba(23, 33, 31, .12);
+}
+
+.doctrine-grid article {
+  min-height: 145px;
+  padding: 1.2rem;
+  background: var(--paper);
+}
+
+.doctrine-grid article > span {
+  color: var(--coral);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.doctrine-grid h4 {
+  margin: .7rem 0 .35rem;
+  color: var(--deep);
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+}
+
+.doctrine-grid p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.55;
+}
+
+.doctrine-grid article small {
+  display: block;
+  margin-top: .8rem;
+  color: var(--coral);
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+.donation-section {
+  position: relative;
+  background: #e8efe9;
+}
+
+.donation-intro .eyebrow {
+  color: var(--coral);
+}
+
+.donation-intro h2 {
+  color: var(--deep);
+  text-transform: none;
+}
+
+.donation-panel {
+  border: 1px solid rgba(24, 61, 58, .1);
+  box-shadow: 0 24px 60px rgba(24, 61, 58, .12);
+}
+
+.donation-content {
+  align-items: start;
+}
+
+.giving-reasons {
+  padding-right: 1rem;
+}
+
+.giving-reasons > h3,
+.donation-form > h3 {
+  color: var(--deep);
+}
+
+.giving-reasons > div > div > span {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #f8e6c0;
+  font-size: 1.25rem;
+}
+
+.banking-box {
+  border: 1px solid rgba(24, 61, 58, .12);
+  background: #edf4ef;
+}
+
+.banking-box img {
+  width: 42px;
+  height: 28px;
+  object-fit: contain;
+  padding: 3px;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.payment-brands {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.payment-brands img {
+  width: 35px;
+  height: 25px;
+  object-fit: contain;
+  padding: 3px;
+  border: 1px solid rgba(23, 33, 31, .1);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.payment-option {
+  min-height: 62px;
+  border-color: rgba(23, 33, 31, .14);
+  background: #fff;
+  transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.payment-option:hover,
+.payment-option.is-selected {
+  border-color: var(--deep);
+  background: #f2f8f3;
+  box-shadow: 0 5px 14px rgba(24, 61, 58, .08);
+}
+
+.payment-option.is-selected {
+  box-shadow: inset 3px 0 0 var(--warm), 0 5px 14px rgba(24, 61, 58, .08);
+}
+
+.payment-radio {
+  accent-color: var(--deep);
+}
+
+.payment-option-content {
+  min-width: 0;
+}
+
+.payment-icon {
+  display: grid;
+  width: 43px;
+  height: 36px;
+  flex: 0 0 43px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.payment-icon img {
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  object-fit: contain;
+}
+
+.payment-icon-wave { background: #1dc3e8; }
+.payment-icon-orange { background: #ff7900; }
+.payment-icon-bank { border: 1px solid #e1e1e1; }
+
+.donate-submit {
+  background: var(--deep);
+  box-shadow: 0 8px 18px rgba(24, 61, 58, .18);
+}
+
+.donate-submit:hover {
+  background: #24544f;
+  transform: translateY(-2px);
+}
+
+.contact-footer {
+  background: #102f2c;
+  color: rgba(255, 255, 255, .72);
+}
+
+.contact-footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(380px, .8fr);
+  align-items: center;
+  gap: 7rem;
+  padding: 6rem 1.5rem 5rem;
+}
+
+.contact-details .eyebrow,
+.contact-form-heading .eyebrow {
+  color: var(--warm);
+}
+
+.contact-details h2 {
+  margin: 0;
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: clamp(3rem, 5vw, 5rem);
+  line-height: .98;
+  letter-spacing: -.04em;
+}
+
+.contact-details h2 em {
+  color: var(--warm);
+  font-weight: 600;
+}
+
+.contact-intro {
+  max-width: 480px;
+  margin: 1.6rem 0 2.4rem;
+  color: rgba(255, 255, 255, .63);
+  line-height: 1.7;
+}
+
+.contact-list {
+  display: grid;
+  gap: 1rem;
+  max-width: 480px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  color: rgba(255, 255, 255, .72);
+}
+
+.contact-item:hover {
+  color: #fff;
+}
+
+.contact-item-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid rgba(244, 187, 78, .42);
+  border-radius: 50%;
+  color: var(--warm);
+  font-size: 1rem;
+}
+
+.contact-item small,
+.contact-item strong {
+  display: block;
+}
+
+.contact-item small {
+  margin-bottom: .15rem;
+  color: rgba(255, 255, 255, .44);
+  font-size: .7rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.contact-item strong {
+  color: #fff;
+  font-size: .92rem;
+  font-weight: 600;
+}
+
+.whatsapp-link {
+  display: inline-flex;
+  gap: .6rem;
+  margin-top: 2rem;
+  color: #9de0a4;
+  font-weight: 700;
+}
+
+.whatsapp-link:hover {
+  color: #c5f1c9;
+}
+
+.contact-socials {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-top: 2.7rem;
+}
+
+.contact-socials > span {
+  margin-right: .5rem;
+  color: rgba(255, 255, 255, .45);
+  font-size: .75rem;
+}
+
+.contact-socials a {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 700;
+  transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.contact-socials a:hover {
+  border-color: var(--warm);
+  color: var(--warm);
+  transform: translateY(-2px);
+}
+
+.contact-form-card {
+  padding: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .07);
+  box-shadow: 16px 16px 0 rgba(244, 187, 78, .82);
+}
+
+.contact-form-heading h3 {
+  margin: 0 0 1.8rem;
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 2rem;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.contact-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .08);
+  color: #fff;
+  font: inherit;
+  outline: none;
+  padding: .9rem 1rem;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: rgba(255, 255, 255, .44);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--warm);
+  background: rgba(255, 255, 255, .12);
+}
+
+.contact-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.contact-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--warm);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.contact-submit:hover {
+  border: 0;
+  background: #ffd06d;
+  transform: translateY(-2px);
+}
+
+.contact-form-note {
+  margin: 0;
+  color: rgba(255, 255, 255, .4);
+  font-size: .72rem;
+  text-align: center;
+}
+
+.contact-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+  color: rgba(255, 255, 255, .42);
+  font-size: .75rem;
+}
+
+.submit-payment-logo {
+  width: 28px;
+  height: 24px;
+  object-fit: contain;
+  padding: 3px;
+  border-radius: 4px;
+  background: #fff;
+}
+
+
+@media (max-width: 640px) {
+  .donation-panel { padding: 1.25rem; }
+  .giving-reasons { padding-right: 0; }
+  .payment-brands { gap: .25rem; }
+  .payment-brands img { width: 30px; height: 23px; }
+  .contact-footer-inner { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1rem 3.5rem; }
+  .contact-form-card { padding: 1.5rem; box-shadow: 9px 10px 0 var(--warm); }
+  .contact-form-grid { grid-template-columns: 1fr; }
+  .contact-footer-bottom { flex-direction: column; padding: 1.25rem 1rem; }
+  .sermons-heading { display: block; }
+  .sermons-heading > p { margin-top: 1rem; }
+  .sermon-feature { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.5rem; box-shadow: 9px 10px 0 var(--warm); }
+  .sermon-feature-number { font-size: 1.7rem; }
+  .sermon-grid { grid-template-columns: 1fr; }
+  .doctrine-block { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 3rem; padding-top: 2rem; }
+  .doctrine-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) { .hero-inner { grid-template-columns: 1fr; gap: 3rem; padding-top: 5rem; } .hero-note { max-width: 330px; } }
+@media (max-width: 640px) { .hero-inner { padding: 4rem 1rem 5rem; } .hero-copy h1 { font-size: clamp(3.2rem, 16vw, 5rem); } .hero-note { padding: 1.5rem; box-shadow: 9px 10px 0 var(--warm); } .hero-actions .button { width: 100%; } }
+
 #root {
   width: 100%;
   margin: 0;

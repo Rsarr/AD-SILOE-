@@ -2,7 +2,6 @@
 import { useState } from 'react'
 import Navbar from './components/Navbar'
 import './App.css'
-import consultationFlyer from './assets/consultation-flyer.png'
 
 
 
@@ -123,17 +122,28 @@ function App() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-gray-50 pt-20">
-        <section id="accueil" className="py-20 px-4">
-          <div className="max-w-7xl mx-auto text-center">
-            <h1 className="text-5xl font-bold text-blue-900 mb-6">Bienvenue à Siloé</h1>
-            <p className="text-xl text-gray-600 mb-8">Une communauté de foi, d'espoir et de partage</p>
-            <p className="text-lg text-gray-700 mb-6">
+      <main className="site-shell min-h-screen pt-20">
+        <section id="accueil" className="hero-section px-4">
+          <div className="hero-inner max-w-7xl mx-auto">
+            <div className="hero-copy">
+              <p className="eyebrow">Église des Assemblées de Dieu · Keur Massar</p>
+              <h1>Une maison pour <em>croire</em>, grandir et servir.</h1>
+              <p className="hero-lead">Bienvenue à Siloé, une communauté vivante où la foi se partage avec simplicité, courage et joie.</p>
+              <p className="hero-description">
               Eglise des Assemblées de Dieu-Siloé est une église évangélique et pentecôtiste fortement attachée à Dieu, à sa Parole et à son Fils Jésus-Christ de Nazareth. Elle croit en la puissance du Saint-Esprit dans la vie du chrétien.
-            </p>
-            <button className="bg-blue-900 text-white px-8 py-3 rounded-lg hover:bg-blue-800 transition duration-200">
-              Nous rejoindre
-            </button>
+              </p>
+              <div className="hero-actions">
+                <a className="button button-primary" href="#services">Découvrir nos rendez-vous <span>↗</span></a>
+                <a className="button button-quiet" href="#contact">Nous contacter</a>
+              </div>
+            </div>
+            <div className="hero-note" aria-label="Prochain culte">
+              <p className="eyebrow">Ce dimanche</p>
+              <strong>Le culte d'action de grâce</strong>
+              <span>08H00 — 10H30</span>
+              <div className="hero-note-line" />
+              <small>Un temps pour se retrouver, écouter la Parole et rendre grâce ensemble.</small>
+            </div>
           </div>
         </section>
 
@@ -159,83 +169,6 @@ function App() {
             </div>
           </div>
         </section>
-
-
-        <section id="evenements" className="py-16 px-4 bg-white">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl font-bold text-blue-900 mb-8 text-center">📣 Événement à venir</h2>
-            <div className="max-w-6xl mx-auto bg-gradient-to-r from-white to-gray-50 rounded-lg shadow-lg overflow-hidden">
-
-              <div className="p-4 sm:p-6 lg:p-8">
-                <div className="flex-shrink-0 mb-4 md:mb-0">
-                  <div className="h-28 w-28 rounded-lg overflow-hidden bg-blue-50 flex items-center justify-center">
-                    <span className="text-4xl">🩺</span>
-                  </div>
-                </div>
-
-                <div className="flex-1 grid lg:grid-cols-2 gap-6 lg:gap-8">
-                  <div className="md:w-1/3 mb-4 md:mb-0">
-                    <img src={consultationFlyer} alt="Flyer Consultation gratuite" className="rounded-lg shadow-md w-full object-cover" />
-                  </div>
-                  <div className="md:flex-1">
-
-                    <h3 className="text-xl sm:text-2xl font-bold text-blue-900">Journée de consultation gratuite et don de médicaments</h3>
-                    <div className="text-gray-700 mt-3 space-y-3">
-                      <p>
-                        L’Église Assemblée de Dieu Siloé de Keur Massar, sous la direction du Pasteur Dr Waly Sarr, invite chaleureusement toute la population de Keur Massar à prendre part à la journée de consultation gratuite et de don de médicaments, qui se tiendra le mercredi 17 décembre 2025 dans l’enceinte de l’Institut Biblique et Théologique Sénégalais (IBTS), près de la banque SGS et la pharmacie Adji Mohamed.
-                      </p>
-                      <p>
-                        Cette journée se veut un moment de solidarité et de partage, à travers lequel nous manifesterons l’amour de notre Seigneur Jésus-Christ, venu pour donner la vie aux hommes (Jean 10:11).
-                      </p>
-                      <div>
-                        <p className="font-semibold">Les consultations gratuites couvriront les domaines suivants :</p>
-                        <ul className="list-disc list-inside text-gray-700">
-                          <li>Médecine générale</li>
-                          <li>Ophtalmologie</li>
-                          <li>Pédiatrie</li>
-                          <li>Gynécologie</li>
-                          <li>Diabétologie</li>
-                        </ul>
-                      </div>
-                      <p>Pour tout renseignement, veuillez contacter les numéros sur l’affiche :</p>
-                      <p className="font-semibold">77 144 23 90 • 78 019 04 98</p>
-                    </div>
-
-                  <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div>
-                      <p className="text-sm text-gray-600">📍 Lieu</p>
-                      <p className="font-semibold text-gray-800">IBTS (près de la banque SGBS et la pharmacie Adji Mohamed)</p>
-                    </div>
-                    <div>
-                      <p className="text-sm text-gray-600">📅 Date</p>
-                      <p className="font-semibold text-gray-800">17 Déc 2025 — 10h à 18h</p>
-                    </div>
-                    <div>
-                      <p className="text-sm text-gray-600">📞 Contacts</p>
-                      <p className="font-semibold text-gray-800">+221 77 144 23 90 • +221 78 019 04 98</p>
-                    </div>
-                  </div>
-
-
-
-                  <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                    <a href="tel:+221771442390" className="inline-flex items-center gap-2 bg-blue-900 hover:bg-blue-800 text-white px-4 py-2 rounded">Appeler +221771442390</a>
-                    <a href="tel:+221780190498" className="inline-flex items-center gap-2 bg-blue-900 hover:bg-blue-800 text-white px-4 py-2 rounded">Appeler +221780190498</a>
-                    <a href="https://wa.me/221780190498" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded">WhatsApp</a>
-                    <a href="mailto:egliseadsiloekeurmassar@gmail.com?subject=Inscription%20Consultation%20gratuite" className="inline-flex items-center gap-2 border border-white text-white px-4 py-2 rounded">S'inscrire par email</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-
-              <div className="px-6 pb-6 text-sm text-gray-600">Tarif : Gratuit — Apportez vos documents médicaux si nécessaire.</div>
-            </div>      
-            
-        </section>
-
-
 
         <section id="programmes" className="py-16 px-4 bg-gray-50">
           <div className="max-w-7xl mx-auto">
@@ -318,10 +251,81 @@ function App() {
           </div>
         </section>
 
+        <section id="sermon" className="sermons-section py-16 px-4">
+          <div className="max-w-7xl mx-auto">
+            <div className="sermons-heading">
+              <div>
+                <p className="eyebrow">La Parole au cœur de nos vies</p>
+                <h2 className="text-3xl font-bold text-blue-900">Sermons et enseignements</h2>
+              </div>
+              <p>Des thèmes bibliques pour fortifier la foi, encourager la famille et servir notre communauté avec l'espérance de l'Évangile.</p>
+            </div>
+
+            <div className="sermon-feature">
+              <div className="sermon-feature-number">01</div>
+              <div>
+                <p className="sermon-label">Proposition de prédication</p>
+                <h3>Une foi vivante dans les saisons difficiles</h3>
+                <p>Comment rester ferme lorsque les circonstances changent ? À partir de la vie de Joseph, cet enseignement appelle à faire confiance à Dieu, à garder l'espérance et à devenir une bénédiction pour sa famille et son quartier.</p>
+                <div className="sermon-meta"><span>Genèse 50:20</span><span>Foi · Persévérance · Espérance</span></div>
+              </div>
+            </div>
+
+            <div className="sermon-grid">
+              <article className="sermon-card">
+                <span className="sermon-card-index">02</span>
+                <p className="sermon-label">Vie chrétienne</p>
+                <h3>Marcher avec le Saint-Esprit</h3>
+                <p>Comprendre la présence et l'action du Saint-Esprit dans la prière, le témoignage et les décisions du quotidien.</p>
+                <strong>Galates 5:25</strong>
+              </article>
+              <article className="sermon-card">
+                <span className="sermon-card-index">03</span>
+                <p className="sermon-label">Famille</p>
+                <h3>Bâtir une maison solide</h3>
+                <p>Redécouvrir la place de l'amour, du pardon et de la Parole de Dieu dans les familles et les générations.</p>
+                <strong>Josué 24:15</strong>
+              </article>
+              <article className="sermon-card">
+                <span className="sermon-card-index">04</span>
+                <p className="sermon-label">Jeunesse</p>
+                <h3>Une génération qui se lève</h3>
+                <p>Encourager les jeunes à vivre leur foi avec courage, excellence et responsabilité dans la société sénégalaise.</p>
+                <strong>1 Timothée 4:12</strong>
+              </article>
+              <article className="sermon-card">
+                <span className="sermon-card-index">05</span>
+                <p className="sermon-label">Mission</p>
+                <h3>Servir notre prochain</h3>
+                <p>Une foi qui se voit dans l'accueil, la solidarité et le service concret de notre communauté de Keur Massar.</p>
+                <strong>Matthieu 5:16</strong>
+              </article>
+            </div>
+
+            <div className="doctrine-block">
+              <div className="doctrine-heading">
+                <p className="sermon-label">Notre base d'enseignement</p>
+                <h3>Les fondements de la doctrine</h3>
+                <p>Ces vérités bibliques orientent nos prédications, notre vie de prière et notre manière de servir au Sénégal.</p>
+              </div>
+              <div className="doctrine-grid">
+                <article><span>01</span><h4>La Bible</h4><p>La Parole de Dieu est inspirée, digne de confiance et notre référence pour croire et vivre.</p><small>2 Timothée 3:16-17</small></article>
+                <article><span>02</span><h4>Le Dieu vivant</h4><p>Un seul Dieu, révélé comme Père, Fils et Saint-Esprit : saint, juste et rempli d'amour.</p><small>Deutéronome 6:4 · Matthieu 28:19</small></article>
+                <article><span>03</span><h4>Jésus-Christ</h4><p>Jésus-Christ est le Fils de Dieu, mort et ressuscité pour offrir le salut à toute personne.</p><small>Jean 1:1-14 · 1 Corinthiens 15:3-4</small></article>
+                <article><span>04</span><h4>Le salut</h4><p>Le pardon et la nouvelle naissance sont reçus par la grâce, au moyen de la foi en Jésus-Christ.</p><small>Jean 3:16 · Éphésiens 2:8-9</small></article>
+                <article><span>05</span><h4>Le Saint-Esprit</h4><p>Le croyant est appelé à être rempli du Saint-Esprit et à vivre une foi qui porte du fruit.</p><small>Actes 1:8 · Éphésiens 5:18</small></article>
+                <article><span>06</span><h4>Les dons spirituels</h4><p>Dieu équipe son Église par ses dons pour édifier la communauté et annoncer l'Évangile.</p><small>1 Corinthiens 12:4-11</small></article>
+                <article><span>07</span><h4>La guérison</h4><p>Nous croyons en la compassion de Dieu et prions pour la guérison et la restauration des personnes.</p><small>Jacques 5:14-16 · Ésaïe 53:5</small></article>
+                <article><span>08</span><h4>La mission et l'espérance</h4><p>L'Église annonce l'Évangile à tous et attend le retour de Jésus-Christ dans l'espérance.</p><small>Matthieu 28:19-20 · Tite 2:13</small></article>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section id="tridum" className="py-16 px-4 bg-white">
           <div className="max-w-7xl mx-auto">
             <h2 className="text-3xl font-bold text-blue-900 mb-4 text-center">✝️ Tridum - Jeûne et Prières</h2>
-            <p className="text-center text-lg text-blue-700 mb-8 font-semibold">Du 17 décembre au 19 décembre</p>
+            <p className="text-center text-lg text-blue-700 mb-8 font-semibold">Chaque dernier mercredi, jeudi et vendredi du mois</p>
             <div className="bg-gradient-to-r from-blue-900 to-blue-800 rounded-lg shadow-lg p-8 text-white mb-8">
               <div className="grid md:grid-cols-3 gap-8">
                 <div className="text-center">
@@ -354,26 +358,26 @@ function App() {
                   <span className="text-3xl mr-3">📅</span>
                   <h3 className="text-xl font-bold text-blue-900">Quand?</h3>
                 </div>
-                <p className="text-gray-700 font-semibold mb-2">Derniers jours du mois</p>
-                <p className="text-blue-600">Mercredi, Jeudi et Vendredi</p>
+                    <p className="text-gray-700 font-semibold mb-2">Chaque dernier week-end du mois</p>
+                    <p className="text-blue-600">Mercredi, jeudi et vendredi</p>
               </div>
 
               <div className="bg-blue-50 p-6 rounded-lg shadow-lg border-l-4 border-blue-900">
                 <div className="flex items-center mb-4">
                   <span className="text-3xl mr-3">🕘</span>
-                  <h3 className="text-xl font-bold text-blue-900">Mercredi & Jeudi</h3>
+                  <h3 className="text-xl font-bold text-blue-900">Dernier mercredi & jeudi</h3>
                 </div>
-                <p className="text-gray-700 font-semibold mb-2">Prière à l'Église</p>
-                <p className="text-blue-600 font-bold">À partir de 19H00</p>
+                <p className="text-gray-700 font-semibold mb-2">Prière à l'église</p>
+                <p className="text-blue-600 font-bold">19H00 — 21H00</p>
               </div>
 
               <div className="bg-blue-50 p-6 rounded-lg shadow-lg border-l-4 border-blue-900">
                 <div className="flex items-center mb-4">
                   <span className="text-3xl mr-3">🌙</span>
-                  <h3 className="text-xl font-bold text-blue-900">Vendredi</h3>
+                  <h3 className="text-xl font-bold text-blue-900">Dernier vendredi</h3>
                 </div>
                 <p className="text-gray-700 font-semibold mb-2">Veillée de Prière</p>
-                <p className="text-blue-600 font-bold">À partir de 22H00</p>
+                <p className="text-blue-600 font-bold">22H00 — 06H00</p>
               </div>
             </div>
 
@@ -387,20 +391,21 @@ function App() {
           </div>
         </section>
 
-        <section id="dons" className="py-16 px-4 bg-gradient-to-r from-green-50 to-blue-50">
+        <section id="dons" className="donation-section py-16 px-4">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-blue-900 mb-4">💝 Soutenez notre Mission</h2>
+            <div className="donation-intro text-center mb-12">
+              <p className="eyebrow">Votre générosité fait la différence</p>
+              <h2 className="text-3xl font-bold text-blue-900 mb-4">Soutenez notre mission</h2>
               <p className="text-lg text-gray-700 max-w-3xl mx-auto">
                 Vos dons nous permettent de continuer notre mission d'évangélisation, d'aide sociale et de service à la communauté. 
                 Merci de contribuer à l'œuvre de Dieu avec nous !
               </p>
             </div>
 
-            <div className="max-w-4xl mx-auto bg-white rounded-lg shadow-xl p-8">
-              <div className="grid md:grid-cols-2 gap-8">
+            <div className="donation-panel max-w-5xl mx-auto bg-white rounded-lg shadow-xl p-8">
+              <div className="donation-content grid md:grid-cols-2 gap-8">
                 {/* Informations sur les dons */}
-                <div>
+                <div className="giving-reasons">
                   <h3 className="text-2xl font-bold text-blue-900 mb-6">Pourquoi donner ?</h3>
                   <div className="space-y-4">
                     <div className="flex items-start gap-3">
@@ -434,7 +439,7 @@ function App() {
                   </div>
 
 
-                  <div className="mt-8 p-4 bg-blue-50 rounded-lg">
+                  <div className="banking-box mt-8 p-4 rounded-lg">
                     <div className="flex items-center gap-3 mb-3">
                       <img src="/logos/sgbs-logo.svg" alt="SGBS" className="h-8 w-auto" />
                       <h4 className="font-bold text-blue-900">Informations bancaires</h4>
@@ -449,16 +454,13 @@ function App() {
                 </div>
 
                 {/* Formulaire de don */}
-                <div>
-                  <h3 className="text-2xl font-bold text-blue-900 mb-6 flex items-center justify-between">
+                <div className="donation-form">
+                  <h3 className="text-2xl font-bold text-blue-900 mb-6 flex items-center justify-between gap-4">
                     <span>Faire un don</span>
-                    <div className="flex items-center gap-3">
-                      <picture>
-                        <source srcSet="/logos/wave-logo.png" type="image/png" />
-                        <img src="/logos/wave-logo.svg" alt="Wave" className="h-8 w-auto rounded" />
-                      </picture>
-                      <img src="/logos/orange-money-logo.svg" alt="Orange Money" className="h-8 w-auto rounded" />
-                      <img src="/logos/sgbs-logo.svg" alt="SGBS" className="h-8 w-auto rounded" />
+                    <div className="payment-brands" aria-label="Moyens de paiement disponibles">
+                      <img src="/logos/wave-logo.svg" alt="Wave" />
+                      <img src="/logos/orange-money-logo.svg" alt="Orange Money" />
+                      <img src="/logos/sgbs-logo.svg" alt="SGBS" />
                     </div>
                   </h3>
                   <form onSubmit={handleDonationSubmit} className="space-y-4">
@@ -529,49 +531,49 @@ function App() {
 
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">Méthode de paiement</label>
-                      <div className="grid grid-cols-1 gap-3">
+                      <div className="payment-options grid grid-cols-1 gap-3">
 
-                        <label className="flex items-center gap-3 p-3 border rounded-lg hover:bg-gray-50 cursor-pointer">
+                        <label className={`payment-option flex items-center gap-3 p-3 border rounded-lg cursor-pointer ${paymentMethod === 'wave' ? 'is-selected' : ''}`}>
                           <input
                             type="radio"
                             name="paymentMethod"
                             value="wave"
                             checked={paymentMethod === 'wave'}
                             onChange={(e) => setPaymentMethod(e.target.value)}
-                            className="text-blue-600"
+                            className="payment-radio"
                           />
-                          <div className="flex items-center gap-3">
-                            <img src="/logos/wave-logo.svg" alt="Wave" className="h-8 w-auto" />
+                          <div className="payment-option-content flex items-center gap-3">
+                            <span className="payment-icon payment-icon-wave"><img src="/logos/wave-logo.svg" alt="" /></span>
                             <span className="font-medium">Wave</span>
                           </div>
                         </label>
 
-                        <label className="flex items-center gap-3 p-3 border rounded-lg hover:bg-gray-50 cursor-pointer">
+                        <label className={`payment-option flex items-center gap-3 p-3 border rounded-lg cursor-pointer ${paymentMethod === 'orangeMoney' ? 'is-selected' : ''}`}>
                           <input
                             type="radio"
                             name="paymentMethod"
                             value="orangeMoney"
                             checked={paymentMethod === 'orangeMoney'}
                             onChange={(e) => setPaymentMethod(e.target.value)}
-                            className="text-blue-600"
+                            className="payment-radio"
                           />
-                          <div className="flex items-center gap-3">
-                            <img src="/logos/orange-money-logo.svg" alt="Orange Money" className="h-8 w-auto" />
+                          <div className="payment-option-content flex items-center gap-3">
+                            <span className="payment-icon payment-icon-orange"><img src="/logos/orange-money-logo.svg" alt="" /></span>
                             <span className="font-medium">Orange Money</span>
                           </div>
                         </label>
 
-                        <label className="flex items-center gap-3 p-3 border rounded-lg hover:bg-gray-50 cursor-pointer">
+                        <label className={`payment-option flex items-center gap-3 p-3 border rounded-lg cursor-pointer ${paymentMethod === 'bankTransfer' ? 'is-selected' : ''}`}>
                           <input
                             type="radio"
                             name="paymentMethod"
                             value="bankTransfer"
                             checked={paymentMethod === 'bankTransfer'}
                             onChange={(e) => setPaymentMethod(e.target.value)}
-                            className="text-blue-600"
+                            className="payment-radio"
                           />
-                          <div className="flex items-center gap-3">
-                            <img src="/logos/sgbs-logo.svg" alt="Virement Bancaire" className="h-8 w-auto" />
+                          <div className="payment-option-content flex items-center gap-3">
+                            <span className="payment-icon payment-icon-bank"><img src="/logos/sgbs-logo.svg" alt="" /></span>
                             <span className="font-medium">Virement bancaire</span>
                           </div>
                         </label>
@@ -581,14 +583,14 @@ function App() {
 
                     <button
                       type="submit"
-                      className="w-full bg-blue-900 text-white py-3 px-6 rounded-lg font-bold hover:bg-blue-800 transition duration-200 flex items-center justify-center gap-3"
+                      className="donate-submit w-full text-white py-3 px-6 rounded-lg font-bold transition duration-200 flex items-center justify-center gap-3"
                     >
                       <img 
                         src={paymentMethod === 'wave' ? '/logos/wave-logo.svg' : 
                              paymentMethod === 'orangeMoney' ? '/logos/orange-money-logo.svg' : 
                              '/logos/sgbs-logo.svg'} 
                         alt={paymentMethod} 
-                        className="h-6 w-auto"
+                        className="submit-payment-logo"
                       />
                       {paymentMethod === 'wave' && 'Payer avec Wave'}
                       {paymentMethod === 'orangeMoney' && 'Payer avec Orange Money'}
@@ -607,112 +609,62 @@ function App() {
           </div>
         </section>
 
-        <section id="contact" className="py-16 px-4 bg-blue-900 text-white">
-          <div className="max-w-7xl mx-auto text-center">
-            <h2 className="text-3xl font-bold mb-8">Nous Contacter</h2>
-            <p className="mb-4">📍 Adresse: À définir</p>
-            <p className="mb-4">
-              📞 Téléphone: 
-              <a href="tel:+221780190498" className="underline text-white">+221(78) 019-04-98</a>
-              <a
-                href="https://wa.me/221780190498"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ml-4 inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded"
-              >
-                WhatsApp
-              </a>
-            </p>
-            <p className="mb-4">📧 Email: <a href="mailto:egliseadsiloekeurmassar@gmail.com" className="underline text-white">egliseadsiloekeurmassar@gmail.com</a></p>
+        <section id="contact" className="contact-footer">
+          <div className="contact-footer-inner max-w-7xl mx-auto">
+            <div className="contact-details">
+              <p className="eyebrow">Restons en contact</p>
+              <h2>Une question ?<br /><em>Écrivons-nous.</em></h2>
+              <p className="contact-intro">La porte de Siloé est ouverte. Pour une prière, une information ou simplement pour échanger, notre équipe vous répond avec joie.</p>
 
-            <div className="mt-4 mb-6 flex justify-center gap-3">
-              <a
-                href="https://www.facebook.com/ADTEMPLESILOEKEURMASSAR"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-blue-700 hover:bg-blue-800 text-white px-3 py-1 rounded"
-                aria-label="Facebook - Église Siloé"
-              >
-                {/* Facebook SVG */}
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
-                  <path d="M22 12.073C22 6.48 17.522 2 11.929 2 6.48 2 2 6.48 2 12.073 2 17.093 5.656 21.213 10.438 21.999v-7.02H7.898v-3.906h2.54V8.413c0-2.506 1.493-3.89 3.777-3.89 1.094 0 2.238.196 2.238.196v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562v1.875h2.773l-.443 3.906h-2.33V22C18.344 21.213 22 17.093 22 12.073z"/>
-                </svg>
-                Facebook
-              </a>
+              <div className="contact-list">
+                <a href="tel:+221780190498" className="contact-item">
+                  <span className="contact-item-icon" aria-hidden="true">✆</span>
+                  <span><small>Téléphone</small><strong>+221 78 019 04 98</strong></span>
+                </a>
+                <a href="mailto:egliseadsiloekeurmassar@gmail.com" className="contact-item">
+                  <span className="contact-item-icon" aria-hidden="true">@</span>
+                  <span><small>Email</small><strong>egliseadsiloekeurmassar@gmail.com</strong></span>
+                </a>
+                <div className="contact-item">
+                  <span className="contact-item-icon" aria-hidden="true">⌖</span>
+                  <span><small>Lieu de culte</small><strong>Keur Massar, Sénégal</strong></span>
+                </div>
+              </div>
 
-              <a
-                href="https://www.instagram.com/egliseadsiloekeurmassar/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-pink-500 hover:bg-pink-600 text-white px-3 py-1 rounded"
-                aria-label="Instagram - Église Siloé"
-                title="Instagram - Église Siloé"
-              >
-                {/* Instagram SVG */}
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
-                  <path d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm10 2a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3h10zm-5 4a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6zm4.5-.5a1 1 0 100 2 1 1 0 000-2z"/>
-                </svg>
-                Instagram
-              </a>
+              <a href="https://wa.me/221780190498" target="_blank" rel="noopener noreferrer" className="whatsapp-link">Nous écrire sur WhatsApp <span>↗</span></a>
 
-              <a
-                href="https://www.tiktok.com/search?q=ad%20siloe%20keur%20massar&t=1764943006002"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-black hover:bg-gray-900 text-white px-3 py-1 rounded"
-                aria-label="TikTok - Église Siloé"
-                title="TikTok - Église Siloé"
-              >
-                {/* TikTok SVG */}
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
-                  <path d="M9 3v10.5A4.5 4.5 0 1013.5 19V8h3V5h-3V3H9z"/>
-                </svg>
-                TikTok
-              </a>
+              <div className="contact-socials">
+                <span>Suivez la communauté</span>
+                <a href="https://www.facebook.com/ADTEMPLESILOEKEURMASSAR" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+                <a href="https://www.instagram.com/egliseadsiloekeurmassar/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎</a>
+                <a href="https://www.tiktok.com/search?q=ad%20siloe%20keur%20massar" target="_blank" rel="noopener noreferrer" aria-label="TikTok">♪</a>
+              </div>
             </div>
 
-            <div className="max-w-2xl mx-auto mt-8 text-left">
-              <h3 className="text-xl font-bold text-white mb-4">Envoyer un message</h3>
-              <form onSubmit={handleContactSubmit} className="grid gap-4">
-                <input
-                  type="text"
-                  required
-                  placeholder="Votre nom"
-                  value={contactName}
-                  onChange={(e) => setContactName(e.target.value)}
-                  className="w-full px-3 py-2 rounded bg-white text-black"
-                />
-                <input
-                  type="email"
-                  required
-                  placeholder="Votre email"
-                  value={contactEmail}
-                  onChange={(e) => setContactEmail(e.target.value)}
-                  className="w-full px-3 py-2 rounded bg-white text-black"
-                />
-                <input
-                  type="text"
-                  placeholder="Sujet"
-                  value={contactSubject}
-                  onChange={(e) => setContactSubject(e.target.value)}
-                  className="w-full px-3 py-2 rounded bg-white text-black"
-                />
-                <textarea
-                  required
-                  placeholder="Votre message"
-                  value={contactMessage}
-                  onChange={(e) => setContactMessage(e.target.value)}
-                  className="w-full px-3 py-2 rounded bg-white text-black h-32"
-                />
-                <div className="flex items-center gap-4">
-                  <button type="submit" className="bg-white text-blue-900 px-6 py-2 rounded font-bold hover:bg-blue-50">Envoyer via mail</button>
-                  <p className="text-sm text-blue-100">(ouvre votre client mail pour envoyer le message)</p>
+            <div className="contact-form-card">
+              <div className="contact-form-heading">
+                <p className="eyebrow">Votre message</p>
+                <h3>Parlons ensemble</h3>
+              </div>
+              <form onSubmit={handleContactSubmit} className="contact-form">
+                <div className="contact-form-grid">
+                  <input type="text" required placeholder="Votre nom" value={contactName} onChange={(e) => setContactName(e.target.value)} />
+                  <input type="email" required placeholder="Votre email" value={contactEmail} onChange={(e) => setContactEmail(e.target.value)} />
                 </div>
+                <input type="text" placeholder="Sujet de votre message" value={contactSubject} onChange={(e) => setContactSubject(e.target.value)} />
+                <textarea required placeholder="Écrivez votre message ici..." value={contactMessage} onChange={(e) => setContactMessage(e.target.value)} />
+                <button type="submit" className="contact-submit">Envoyer le message <span>↗</span></button>
+                <p className="contact-form-note">Votre application email s'ouvrira pour envoyer le message.</p>
               </form>
             </div>
           </div>
+          <div className="contact-footer-bottom max-w-7xl mx-auto">
+            <span>© {new Date().getFullYear()} Église AD Siloé Keur Massar</span>
+            <span>Une communauté de foi, d'espoir et de partage</span>
+          </div>
         </section>
       </main>
+
     </>
   )
 }
